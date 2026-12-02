@@ -1,0 +1,1866 @@
+/* =====================================================================
+   EDITORIAL — a type-led theme for Thunderbird
+   Black on white (or off-white on black), hairlines, one orange signal.
+
+   https://github.com/paulbezko/thunderbird-editorial  ·  MIT licence
+   Built for Thunderbird 128+ on Windows; other platforms untested.
+
+   Every declaration is !important: userChrome.css is a *user* style
+   sheet and would otherwise lose to Thunderbird's own author styles.
+   ===================================================================== */
+
+
+/* =====================================================================
+   Font — Instrument Sans (SIL OFL 1.1), bundled in ./fonts
+   ===================================================================== */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-Italic.ttf") format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+}
+
+
+/* =====================================================================
+   Design tokens — every colour in this file comes from here.
+   Light values below; dark values at the end of the file.
+   Also overrides a few of Thunderbird's own tokens (radii, selection).
+   ===================================================================== */
+
+:root {
+  --ed-ink: #111111 !important;
+  --ed-text: #3d3b37 !important;
+  --ed-muted: #6b6862 !important;
+  --ed-faint: #9a968f !important;
+  --ed-line: #e7e5e1 !important;
+  --ed-row-line: #eeece8 !important;
+  --ed-selected: #efede8 !important;
+  --ed-accent: #ff5b14 !important;
+  --ed-bg: #ffffff !important;
+  --ed-body: #2a2825 !important;
+  --ed-hover: #fafaf8 !important;
+  --ed-pinned: #f8f7f4 !important;
+  --ed-pinned-hover: #f3f2ee !important;
+  --ed-space-hover: #f6f5f2 !important;
+  --ed-ink-hover: #2a2825 !important;
+  --ed-on-ink: #ffffff !important;
+  --ed-disabled: #d9d6d0 !important;
+  --button-border-radius: 0 !important;
+  --listbox-border-radius: 0 !important;
+  --input-text-border-radius: 0 !important;
+  --selected-item-color: var(--ed-ink) !important;
+  --selected-item-text-color: var(--ed-on-ink) !important;
+  --tabs-toolbar-box-shadow: none !important;
+  --spaces-bg-color: var(--ed-bg) !important;
+  --spaces-bg-image: none !important;
+  --tree-view-bg: var(--ed-bg) !important;
+  --folderpane-unread-count-background: transparent !important;
+  --folderpane-unread-count-text: var(--ed-ink) !important;
+  --folderpane-unread-new-count-background: transparent !important;
+  --folderpane-total-count-background: transparent !important;
+  --folderpane-total-count-text: var(--ed-muted) !important;
+  font-family: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+}
+
+
+/* =====================================================================
+   Surfaces — map Thunderbird's built-in layout colours onto our tokens,
+   so panes, toolbars and sidebars follow light/dark without a colour theme.
+   Use with Add-ons and Themes → Themes → "System theme — auto".
+   ===================================================================== */
+
+:root {
+  --toolbarbutton-header-bordercolor: transparent !important;
+  --toolbarbutton-active-bordercolor: transparent !important;
+  --layout-background-0: var(--ed-bg) !important;
+  --layout-background-1: var(--ed-bg) !important;
+  --layout-background-2: var(--ed-bg) !important;
+  --layout-color-0: var(--ed-ink) !important;
+  --layout-color-1: var(--ed-text) !important;
+  --layout-border-0: var(--ed-line) !important;
+  --sidebar-background-color: var(--ed-bg) !important;
+  --sidebar-text-color: var(--ed-text) !important;
+  --sidebar-border-color: var(--ed-line) !important;
+  --color-surface-base: var(--ed-bg) !important;
+  --color-surface-raised: var(--ed-bg) !important;
+  --color-surface-border: var(--ed-line) !important;
+  --color-text-base: var(--ed-text) !important;
+  --toolbar-bgcolor: var(--ed-bg) !important;
+  --toolbar-background-color: var(--ed-bg) !important;
+  --toolbar-color: var(--ed-text) !important;
+}
+
+#navigation-toolbox,
+#titlebar,
+unified-toolbar,
+#unifiedToolbarContainer,
+#messagePane,
+#messagepanebox,
+#threadPane,
+#threadTree,
+#folderPaneHeaderBar,
+body {
+  background-color: var(--ed-bg) !important;
+}
+
+
+/* =====================================================================
+   Top bar — 48px toolbar spanning the full width, right-aligned 300px
+   underline search, text-only tabs with an ink underline on the active one.
+   ===================================================================== */
+
+unified-toolbar {
+  border-block-end: 1px solid var(--ed-line) !important;
+}
+
+global-search-bar {
+  --search-bar-border-color: transparent !important;
+  --search-bar-background: transparent !important;
+  --search-bar-focus-background: transparent !important;
+  border-block-end: 1px solid var(--ed-ink) !important;
+}
+
+#tabs-toolbar {
+  background-color: var(--ed-bg) !important;
+  box-shadow: none !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+}
+
+.tabmail-tab .tab-background {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tabmail-tab .tab-background[selected] {
+  background: transparent !important;
+  border: none !important;
+}
+
+.tabmail-tab:hover .tab-background:not([selected]) {
+  background: transparent !important;
+}
+
+.tabmail-tab .tab-label {
+  color: var(--ed-muted) !important;
+}
+
+.tabmail-tab[selected] .tab-label {
+  color: var(--ed-ink) !important;
+  font-weight: 600 !important;
+}
+
+.tab-line {
+  display: none !important;
+}
+
+.tabmail-tab .tab-background[selected] {
+  box-shadow: inset 0 -2px 0 var(--ed-ink) !important;
+}
+
+.tabmail-tab:hover .tab-background:not([selected]) {
+  box-shadow: inset 0 -2px 0 var(--ed-line) !important;
+}
+
+#unifiedToolbarContent .search-bar {
+  flex: 0 0 300px !important;
+  max-inline-size: 300px !important;
+  margin-inline-end: 12px !important;
+}
+
+#unifiedToolbarContent .search-bar ~ .spacer {
+  display: none !important;
+}
+
+global-search-bar {
+  --search-button-show: none !important;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6862' stroke-width='1.8' stroke-linecap='square'><circle cx='11' cy='11' r='6'/><path d='M20 20l-4.5-4.5'/></svg>") no-repeat left center / 15px 15px !important;
+}
+
+global-search-bar .search-button-icon {
+  display: none !important;
+}
+
+global-search-bar [slot="placeholder"] {
+  font-size: 0 !important;
+}
+
+global-search-bar [slot="placeholder"]::before {
+  content: "Search" !important;
+  font-size: 13px !important;
+  color: var(--ed-muted) !important;
+}
+
+global-search-bar [slot="placeholder"] kbd,
+global-search-bar .kbd-container kbd {
+  display: none !important;
+}
+
+#unifiedToolbarContent .search-bar {
+  align-self: center !important;
+  block-size: 30px !important;
+}
+
+global-search-bar {
+  block-size: 30px !important;
+  box-sizing: border-box !important;
+}
+
+unified-toolbar {
+  block-size: 48px !important;
+  box-sizing: border-box !important;
+}
+
+#unifiedToolbarContainer,
+#unifiedToolbar {
+  block-size: 100% !important;
+}
+
+.spaces-toolbar:not([hidden]) ~ #navigation-toolbox #titlebar {
+  margin-inline-start: 0 !important;
+}
+
+.spaces-toolbar:not([hidden]) ~ #navigation-toolbox #unifiedToolbarContainer {
+  inline-size: 100vw !important;
+}
+
+global-search-bar {
+  padding-inline-start: 22px !important;
+  background-position: left center !important;
+}
+
+
+/* =====================================================================
+   Spaces strip (left icons) — starts below the top bar, thin line icons,
+   current space in the selection grey; settings, collapse and the status
+   bar are hidden.
+   ===================================================================== */
+
+.spaces-toolbar-button {
+  border-radius: 0 !important;
+  color: var(--ed-faint) !important;
+  background-color: transparent !important;
+}
+
+.spaces-toolbar-button:hover {
+  color: var(--ed-ink) !important;
+  background-color: transparent !important;
+}
+
+.spaces-toolbar-button.current,
+.spaces-toolbar-button.current:hover {
+  color: var(--ed-ink) !important;
+}
+
+#mailButton > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 6h18v12H3zM3 7l9 6 9-6'/></svg>") !important;
+}
+
+#mailButton:hover > img,
+#mailButton.current > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 6h18v12H3zM3 7l9 6 9-6'/></svg>") !important;
+}
+
+#addressBookButton > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c1-4 4-6 8-6s7 2 8 6'/></svg>") !important;
+}
+
+#addressBookButton:hover > img,
+#addressBookButton.current > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c1-4 4-6 8-6s7 2 8 6'/></svg>") !important;
+}
+
+#calendarButton > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/></svg>") !important;
+}
+
+#calendarButton:hover > img,
+#calendarButton.current > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/></svg>") !important;
+}
+
+#tasksButton > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12l4 4 10-10'/></svg>") !important;
+}
+
+#tasksButton:hover > img,
+#tasksButton.current > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12l4 4 10-10'/></svg>") !important;
+}
+
+#chatButton > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 5h16v11H9l-5 4z'/></svg>") !important;
+}
+
+#chatButton:hover > img,
+#chatButton.current > img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 5h16v11H9l-5 4z'/></svg>") !important;
+}
+
+:root {
+  --spaces-button-active-bg-color: transparent !important;
+  --spaces-button-active-text-color: var(--ed-ink) !important;
+}
+
+.spaces-toolbar-button:is(.current, [current], :hover, :active),
+.spaces-toolbar-button:is(.current, [current]):hover {
+  background-color: transparent !important;
+}
+
+.spaces-toolbar-button > img {
+  fill: none !important;
+}
+
+#settingsButton,
+#collapseButton,
+#status-bar {
+  display: none !important;
+}
+
+.spaces-toolbar:not([hidden]) {
+  justify-content: flex-start !important;
+  inset-block-start: 48px !important;
+  padding-block-start: 17px !important;
+  border-inline-end: 1px solid var(--ed-line) !important;
+  align-items: center !important;
+  --spaces-container-gap: 6px !important;
+}
+
+.spaces-toolbar-container {
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+:root {
+  --spaces-button-padding: 8px !important;
+  --spaces-icon-size: 18px !important;
+}
+
+.spaces-toolbar-button.current,
+.spaces-toolbar-button.current:hover {
+  box-shadow: none !important;
+  background-color: var(--ed-selected) !important;
+}
+
+.spaces-toolbar-button:not(.current):hover {
+  background-color: var(--ed-space-hover) !important;
+}
+
+
+/* =====================================================================
+   Folder pane — "MAILBOXES" (unified folders, flattened) and "ACCOUNTS".
+   No folder icons; an orange square marks the current folder; expand
+   arrows on the right; plain tabular counts. "All Folders" is hidden.
+   ===================================================================== */
+
+#folderPane {
+  background-color: var(--ed-bg) !important;
+}
+
+#folderPaneHeaderBar {
+  padding: 14px 14px 6px !important;
+}
+
+#folderPaneWriteMessage {
+  background-color: var(--ed-ink) !important;
+  color: var(--ed-on-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 600 !important;
+  min-block-size: 36px !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+#folderPaneWriteMessage:hover {
+  background-color: var(--ed-ink-hover) !important;
+}
+
+#folderTree > li > .mode-container {
+  border-block-start: none !important;
+  margin-block-start: 14px !important;
+}
+
+#folderTree > li > .mode-container > .mode-name {
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--ed-muted) !important;
+}
+
+#folderTree .container > .icon {
+  display: none !important;
+}
+
+#folderTree li > .container {
+  min-block-size: 30px !important;
+  margin-inline: 12px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--ed-text) !important;
+}
+
+#folderTree li > .container::before {
+  content: "" !important;
+  order: 0 !important;
+  flex: 0 0 6px !important;
+  block-size: 6px !important;
+  margin-inline: 2px -2px !important;
+  background-color: transparent !important;
+}
+
+#folderTree .account-indicator {
+  display: none !important;
+}
+
+#folderTree li > .container:hover {
+  color: var(--ed-ink) !important;
+  background: transparent !important;
+}
+
+#folderTree li > .container:hover > .name {
+  text-decoration: underline !important;
+  text-decoration-color: var(--ed-line) !important;
+  text-underline-offset: 3px !important;
+}
+
+#folderTree li.selected > .container,
+#folderTree:focus-within li.selected > .container,
+#folderTree:focus-within li.selected.current > .container {
+  background: transparent !important;
+  color: var(--ed-ink) !important;
+}
+
+#folderTree li.selected > .container::before {
+  background-color: var(--ed-accent) !important;
+}
+
+#folderTree li.selected > .container > .name {
+  font-weight: 600 !important;
+}
+
+#folderTree li[data-server-type] > .container {
+  color: var(--ed-ink) !important;
+}
+
+.folder-count-badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-weight: 500 !important;
+  font-size: 0.9em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#folderTree .unread > .container > .unread-count {
+  color: var(--ed-ink) !important;
+  font-weight: 600 !important;
+}
+
+#folderTree .new-messages > .container > .unread-count {
+  color: var(--ed-accent) !important;
+}
+
+#folderPaneGetMessages {
+  display: none !important;
+}
+
+#folderPaneWriteMessage {
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  background-image: none !important;
+  padding-inline: 12px !important;
+}
+
+#folderPaneMoreButton {
+  display: none !important;
+}
+
+#folderPaneWriteMessage {
+  margin-inline-end: 0 !important;
+}
+
+#folderPane {
+  border-inline-end: none !important;
+}
+
+#folderTree > li[data-mode="smart"] > ul > li[data-folder-type] > ul {
+  display: none !important;
+}
+
+#folderTree > li[data-mode="smart"] > ul > li[data-folder-type] > .container > .twisty {
+  visibility: hidden !important;
+}
+
+#folderTree .mode-button {
+  display: none !important;
+}
+
+#folderTree > li[data-mode="smart"] > .mode-container > .mode-name {
+  font-size: 0 !important;
+}
+
+#folderTree > li[data-mode="smart"] > .mode-container > .mode-name::before {
+  content: "Mailboxes" !important;
+  font-size: 11px !important;
+}
+
+#folderTree > li > .mode-container > .mode-name {
+  padding-inline-start: 14px !important;
+}
+
+#folderTree > li[data-mode="smart"] > ul > li[data-folder-type] > .container > .twisty {
+  display: none !important;
+}
+
+#folderTree > li[data-mode="smart"] > ul > li[data-folder-type] > .container > .name {
+  margin-inline-start: 10px !important;
+}
+
+#folderTree .new-messages > .container > .name {
+  color: var(--ed-ink) !important;
+}
+
+#folderTree > li[data-mode="all"] {
+  display: none !important;
+}
+
+#folderTree > li[data-mode="smart"] > ul > li[data-folder-type] + li[data-server-type]::before {
+  content: "Accounts" !important;
+  display: block !important;
+  margin: 22px 0 6px !important;
+  padding-inline-start: 14px !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--ed-muted) !important;
+}
+
+#folderTree li[data-server-type] > .container > .name {
+  font-weight: 400 !important;
+  color: var(--ed-text) !important;
+}
+
+#folderTree li[data-server-type].selected > .container > .name,
+#folderTree li[data-server-type].new-messages > .container > .name {
+  font-weight: 600 !important;
+  color: var(--ed-ink) !important;
+}
+
+#folderTree li > .container > .twisty {
+  order: 99 !important;
+  margin-inline: 4px 0 !important;
+  opacity: 0.45 !important;
+}
+
+#folderTree li > .container:hover > .twisty {
+  opacity: 1 !important;
+}
+
+#folderTree li > .container > .twisty .twisty-icon {
+  inline-size: 12px !important;
+  block-size: 12px !important;
+}
+
+#folderTree li > .container > .name {
+  margin-inline-start: 10px !important;
+}
+
+#folderTree li:not(.children) > .container > .twisty {
+  visibility: hidden !important;
+  display: inline-flex !important;
+}
+
+
+/* =====================================================================
+   Message list — big "Inbox" title, count on the right, a text filter row
+   (All · Unread · Starred · Attachment), and flat two-line cards with
+   hairlines. Unread = orange square + bold sender. Pinned (starred) mail
+   gets a pushpin and a faint tint. Account colour = 4px strip in unified
+   views. Spam = small "SPAM" label. Cards assume the default 3-row card
+   height (mail.threadpane.cardsview.rowcount = 3): the spare row becomes
+   padding.
+   ===================================================================== */
+
+.list-header-bar {
+  background-color: var(--ed-bg) !important;
+  border-block-end: 1px solid var(--ed-ink) !important;
+  padding-block: 10px 8px !important;
+}
+
+.list-header-title {
+  font-size: 1.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+}
+
+.list-header-bar .button {
+  border-radius: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout > td {
+  padding: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container {
+  border: none !important;
+  border-block-end: 1px solid var(--ed-row-line) !important;
+  border-radius: 0 !important;
+  background-color: var(--ed-bg) !important;
+  box-shadow: none !important;
+  padding-inline-end: 14px !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:hover .card-container {
+  background-color: var(--ed-hover) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout.selected .card-container,
+#threadTree[rows="thread-card"]:is(:focus, :focus-within) .card-layout.selected .card-container {
+  background-color: var(--ed-selected) !important;
+  color: var(--ed-ink) !important;
+}
+
+#threadTree[rows="thread-card"]:is(:focus, :focus-within) .card-layout.current:not(.selected) .card-container {
+  box-shadow: inset 0 0 0 1px var(--ed-ink) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] {
+  --read-status-fill: var(--ed-accent) !important;
+  --read-status-stroke: var(--ed-accent) !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .sender {
+  color: var(--ed-text) !important;
+  font-weight: 500 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .sender {
+  color: var(--ed-ink) !important;
+  font-weight: 700 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .subject {
+  color: var(--ed-muted) !important;
+  font-weight: 400 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .subject {
+  color: var(--ed-body) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="new"] .card-container .subject {
+  color: var(--ed-body) !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .date {
+  color: var(--ed-muted) !important;
+  opacity: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="flagged"], :hover, .selected) .button-star,
+#threadTree[rows="thread-card"] .card-layout:not(:hover, .selected) .tree-button-more {
+  opacity: 0 !important;
+}
+
+#threadTree tr[data-properties~="flagged"] .button-star {
+  fill: var(--ed-accent) !important;
+  stroke: var(--ed-accent) !important;
+}
+
+#threadTree tr[data-properties~="junk"] .button-spam {
+  fill: transparent !important;
+  stroke: var(--ed-muted) !important;
+}
+
+[is="tree-view-table-body"] > .table-layout {
+  border-block-end: 1px solid var(--ed-row-line) !important;
+}
+
+[is="tree-view-table-body"] > .table-layout.selected,
+[is="tree-view-table-body"]:is(:focus, :focus-within) > .table-layout.selected {
+  background-color: var(--ed-selected) !important;
+  color: var(--ed-ink) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"],
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"][data-properties~="new"] {
+  --read-status-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><rect x='5' y='5' width='6' height='6' fill='%23ff5b14'/></svg>") !important;
+}
+
+#threadPaneQuickFilterButton,
+#threadPaneDisplayButton,
+#threadPaneHeaderBar .list-header-bar-container-end {
+  display: none !important;
+}
+
+#threadPaneHeaderBar {
+  padding: 20px 22px 12px !important;
+  border-block-end: none !important;
+  align-items: flex-end !important;
+}
+
+#threadPane:has(#quick-filter-bar[hidden]) #threadPaneHeaderBar {
+  border-block-end: 1px solid var(--ed-ink) !important;
+  padding-block-end: 14px !important;
+}
+
+#threadPaneHeaderBar .list-header-bar-container-start {
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+#threadPaneFolderName {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1 !important;
+}
+
+#threadPaneFolderCountContainer {
+  color: var(--ed-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#quick-filter-bar {
+  background-color: var(--ed-bg) !important;
+  padding: 0 22px 12px !important;
+  border-block-end: 1px solid var(--ed-ink) !important;
+}
+
+#quickFilterBarContainer {
+  align-items: center !important;
+}
+
+#qfb-sticky,
+#qfb-qs-textbox,
+#qfd-dropdown,
+#qfb-inaddrbook,
+#qfb-tags,
+#qfb-results-label {
+  display: none !important;
+}
+
+#quick-filter-bar .quickFilterButtons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+#quick-filter-bar .quickFilterButtons::before {
+  content: "All" !important;
+  font-weight: 600 !important;
+  color: var(--ed-ink) !important;
+}
+
+#quick-filter-bar:has(.quickFilterButtons [aria-pressed="true"]) .quickFilterButtons::before {
+  font-weight: 400 !important;
+  color: var(--ed-muted) !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-block-size: 0 !important;
+  min-inline-size: 0 !important;
+  font-weight: 400 !important;
+  color: var(--ed-muted) !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button span {
+  visibility: visible !important;
+  inline-size: auto !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button:hover {
+  color: var(--ed-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button[aria-pressed="true"] {
+  color: var(--ed-ink) !important;
+  font-weight: 600 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container {
+  align-items: center !important;
+  padding-inline: 12px 22px !important;
+  column-gap: 6px !important;
+}
+
+#threadTree[rows="thread-card"] .card-container > .thread-card-column:not(.read-status-column) {
+  justify-content: center !important;
+  gap: 3px !important;
+  padding-block: 0 !important;
+  min-inline-size: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container > .read-status-column {
+  align-self: center !important;
+  transform: translateY(-11px) !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .thread-card-dynamic-row {
+  grid-template: "button subject info" max-content / auto 1fr auto !important;
+  align-items: center !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .thread-card-subject-container {
+  padding-inline-start: 0 !important;
+  min-inline-size: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container :is(.sender, .subject) {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .sender {
+  padding-inline-start: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .date {
+  font-size: 12.5px !important;
+}
+
+#quick-filter-bar .button-group,
+#quick-filter-bar .quickFilterButtons {
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button::before,
+#quick-filter-bar .quickFilterButtons > .button::after {
+  display: none !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button {
+  border-inline: none !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+#quick-filter-bar .quickFilterButtons::before {
+  font-size: 13px !important;
+}
+
+#quick-filter-bar .quickFilterButtons > .button:focus-visible {
+  outline: 1px solid var(--ed-ink) !important;
+  outline-offset: 2px !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .account-indicator {
+  display: none !important;
+}
+
+#threadTree.is-unified[rows="thread-card"] .card-container .account-indicator {
+  display: inline-block !important;
+  inline-size: 4px !important;
+  block-size: 15px !important;
+  border-radius: 0 !important;
+  margin-inline: 0 9px !important;
+  align-self: center !important;
+  flex: 0 0 4px !important;
+}
+
+.accountcol-column::before {
+  border-radius: 0 !important;
+  inline-size: 6px !important;
+  block-size: 6px !important;
+}
+
+#threadTree[rows="thread-card"] .tree-button-more {
+  display: none !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .button-spam {
+  background-image: none !important;
+  inline-size: auto !important;
+  min-inline-size: 0 !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  padding: 1px 5px !important;
+  margin: 0 !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  opacity: 1 !important;
+  color: var(--ed-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.4 !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .button-spam::before {
+  content: "SPAM" !important;
+}
+
+#threadTree[rows="thread-card"] .card-container .button-spam:hover {
+  color: var(--ed-ink) !important;
+  border-color: var(--ed-ink) !important;
+}
+
+#threadTree .button-star {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7'/></svg>") !important;
+  background-size: 14px 14px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  fill: none !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+
+#threadTree .button-star:hover {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7'/></svg>") !important;
+}
+
+#threadTree tr[data-properties~="flagged"] .button-star {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23111111' stroke='%23111111' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M10 3h4l-.8 6.2L16.5 12.5V14h-9v-1.5l3.3-3.3z'/><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7' fill='none'/></svg>") !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="flagged"]:not(.selected) .card-container {
+  background-color: var(--ed-pinned) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="flagged"]:not(.selected):hover .card-container {
+  background-color: var(--ed-pinned-hover) !important;
+}
+
+#threadTree[rows="thread-card"] {
+  padding-block: 0 !important;
+}
+
+#threadPaneFolderName {
+  color: var(--ed-text);
+}
+
+
+/* =====================================================================
+   Reading pane — action strip on top (text buttons), then
+   SENDER · date, the subject as a 30px headline, and from → to.
+   The header is rebuilt as a wrapping flex row; the From and To rows are
+   flattened with display: contents so their parts can be ordered.
+   Notification bars (spam, remote content) become a ruled line.
+   ===================================================================== */
+
+#messageHeader {
+  background-color: var(--ed-bg) !important;
+}
+
+#expandedsubjectBox {
+  font-weight: 600 !important;
+  color: var(--ed-ink) !important;
+}
+
+.message-header-label {
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 600 !important;
+}
+
+.message-header-view-button,
+#headingWrapper .toolbarbutton-1.message-header-view-button {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ed-text) !important;
+  font-weight: 500 !important;
+}
+
+#headingWrapper .toolbarbutton-1.message-header-view-button:hover {
+  background: transparent !important;
+  color: var(--ed-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#mail-notification-top {
+  border-block-end: none !important;
+}
+
+#mail-notification-top > .notificationbox-stack[notificationside="top"] {
+  background-color: var(--ed-bg) !important;
+}
+
+notification-message {
+  --message-bar-background-color: var(--ed-bg) !important;
+  --message-bar-text-color: var(--ed-ink) !important;
+  --panel-border-radius: 0 !important;
+  border-radius: 0 !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+  margin-inline: 26px !important;
+}
+
+notification-message[type="warning"] {
+  --message-bar-background-color: var(--ed-bg) !important;
+  --message-bar-text-color: var(--ed-ink) !important;
+}
+
+notification-message {
+  --button-text-color: var(--ed-ink) !important;
+  --button-text-color-hover: var(--ed-ink) !important;
+  --button-text-color-active: var(--ed-ink) !important;
+  --button-font-weight: 600 !important;
+}
+
+.recipient-avatar {
+  border-radius: 0 !important;
+}
+
+#messageHeader .header-buttons-container {
+  gap: 16px !important;
+}
+
+#messageHeader .message-header-view-button,
+#messageHeader .message-header-view-button > .toolbarbutton-menubutton-button,
+#messageHeader .message-header-view-button > .toolbarbutton-menubutton-dropmarker {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  color: var(--ed-text) !important;
+}
+
+#messageHeader .message-header-view-button[label]:not([label=""]) .toolbarbutton-icon {
+  display: none !important;
+}
+
+#messageHeader .message-header-view-button .toolbarbutton-text {
+  padding-inline: 0 !important;
+  font-weight: 500 !important;
+}
+
+#messageHeader .message-header-view-button:not([disabled]):hover,
+#messageHeader .message-header-view-button:not([disabled]):hover .toolbarbutton-text {
+  color: var(--ed-ink) !important;
+  background: transparent !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#messageHeader .message-header-view-button[disabled] {
+  opacity: 0.35 !important;
+}
+
+notification-message {
+  --message-bar-border-width: 0 !important;
+  --message-bar-border-color: transparent !important;
+  --message-bar-border-radius: 0 !important;
+  border-inline: none !important;
+}
+
+#expandedsubjectBox {
+  font-size: 30px !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+  margin-block: 4px 2px !important;
+}
+
+notification-message {
+  overflow: clip !important;
+  margin-block: 0 !important;
+  --message-bar-icon-url: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><rect x='4' y='4' width='7' height='7' fill='%23ff5b14'/></svg>") !important;
+  --button-background-color: transparent !important;
+  --button-background-color-hover: transparent !important;
+  --button-background-color-active: transparent !important;
+  --button-border-color: transparent !important;
+  --button-border-color-hover: transparent !important;
+  --button-border-color-active: transparent !important;
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-ghost-hover: var(--ed-selected) !important;
+  --button-border-color-ghost: transparent !important;
+  --button-border-color-ghost-hover: transparent !important;
+}
+
+notification-message[value="junkContent"] .notification-button-container > :first-child:not(:last-child) {
+  display: none !important;
+}
+
+notification-message .notification-button-container > button,
+notification-message .notification-button-container > moz-button::part(button) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-block-size: 0 !important;
+  font-weight: 600 !important;
+  color: var(--ed-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#messageHeader {
+  display: flex !important;
+  padding: 0 26px 16px !important;
+}
+
+#messageHeader > * {
+  order: 3 !important;
+}
+
+#headerSenderToolbarContainer {
+  display: contents !important;
+}
+
+#header-view-toolbox {
+  margin: 0 -26px 14px !important;
+  padding: 0 26px !important;
+  min-block-size: 46px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+}
+
+#header-view-toolbar {
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 18px !important;
+  flex: 1 1 auto !important;
+}
+
+#messageHeader .message-header-view-button .toolbarbutton-text {
+  font-size: 13px !important;
+}
+
+#expandedfromRow {
+  order: 0 !important;
+}
+
+#expandedfromLabel,
+#expandedfromBox .recipient-avatar {
+  display: none !important;
+}
+
+#expandedfromBox .recipient-multi-line {
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+}
+
+#expandedfromBox .recipient-multi-line-name {
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--ed-muted) !important;
+}
+
+#expandedfromBox .recipient-multi-line-address {
+  opacity: 1 !important;
+}
+
+#expandedtoRow {
+  order: 2 !important;
+  align-items: baseline !important;
+}
+
+#messageHeader :is(#expandedtoRow, #expandedccRow, #expandedbccRow, #expandedreply-toRow) {
+  font-size: 12.5px !important;
+  color: var(--ed-muted) !important;
+}
+
+#messageHeader :is(#expandedtoLabel, #expandedccLabel, #expandedbccLabel, #expandedreply-toLabel) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+  font-size: 12.5px !important;
+}
+
+#messageHeader .header-recipient {
+  border-radius: 0 !important;
+}
+
+#dateLabel {
+  font-variant-numeric: tabular-nums !important;
+}
+
+#dateLabelSubject {
+  font-size: 12.5px !important;
+  color: var(--ed-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#messageHeader {
+  border-block-end: none !important;
+}
+
+notification-message {
+  max-inline-size: none !important;
+  border-block-start: 1px solid var(--ed-ink) !important;
+}
+
+notification-message[type="warning"] {
+  border-block-start-color: var(--ed-ink) !important;
+}
+
+#messageHeader {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  row-gap: 0 !important;
+  column-gap: 0 !important;
+}
+
+#messageHeader > :not(#headerSenderToolbarContainer, #expandedtoRow, #headerSubjectSecurityContainer) {
+  order: 6 !important;
+  flex: 0 0 100% !important;
+}
+
+#header-view-toolbox {
+  order: 0 !important;
+  flex: 0 0 calc(100% + 52px) !important;
+}
+
+#expandedfromRow,
+#expandedfromBox,
+#expandedfromBox .recipients-list,
+#expandedfromBox .header-recipient,
+#expandedfromBox .recipient-multi-line,
+#expandedtoRow {
+  display: contents !important;
+}
+
+#expandedfromBox .recipient-single-line,
+#messageHeader .recipient-address-book-button,
+#expandedtoLabel {
+  display: none !important;
+}
+
+#expandedfromBox .recipient-multi-line-name {
+  order: 1 !important;
+  flex: 0 0 auto !important;
+}
+
+#dateLabel {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--ed-muted) !important;
+  text-align: start !important;
+}
+
+#headerSubjectSecurityContainer {
+  order: 3 !important;
+  flex: 0 0 100% !important;
+  margin-block: 8px 10px !important;
+}
+
+#expandedfromBox .recipient-multi-line-address {
+  order: 4 !important;
+  flex: 0 0 auto !important;
+}
+
+#expandedtoRow > .header-row-grow {
+  order: 5 !important;
+  flex: 1 1 0 !important;
+  min-inline-size: 0 !important;
+}
+
+#expandedfromBox .recipient-multi-line-name {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 18px !important;
+}
+
+#dateLabel {
+  line-height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#dateLabel::before {
+  content: "·" !important;
+  margin-inline: 7px !important;
+}
+
+#expandedfromBox .recipient-multi-line-address,
+#expandedtoBox,
+#expandedtoBox .header-recipient,
+#expandedtoBox .recipient-single-line {
+  font-size: 13px !important;
+  line-height: 20px !important;
+  color: var(--ed-muted) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#expandedfromBox .recipient-multi-line-address::after {
+  content: "→" !important;
+  margin-inline: 7px !important;
+}
+
+#expandedtoBox .row-heading,
+#expandedtoRow .message-header-label {
+  display: none !important;
+}
+
+#expandedtoRow > .header-row-grow {
+  display: block !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+}
+
+#expandedtoBox .recipients-list {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+button.email-action-flagged img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a968f' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7'/></svg>") !important;
+  inline-size: 16px !important;
+  block-size: 16px !important;
+}
+
+button.email-action-flagged:not(.flagged):hover img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7'/></svg>") !important;
+}
+
+button.email-action-flagged.flagged img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23111111' stroke='%23111111' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'><path d='M10 3h4l-.8 6.2L16.5 12.5V14h-9v-1.5l3.3-3.3z'/><path d='M9 3h6M10 3l-.8 6.2L6 12.5V14h12v-1.5l-3.2-3.3L14 3M12 14v7' fill='none'/></svg>") !important;
+}
+
+
+/* =====================================================================
+   Compose window — mirrors the reading pane: 46px action strip with a
+   solid Send button, small-caps labels in a 72px column, underline fields,
+   20px subject, no formatting bar (keyboard formatting only).
+   ===================================================================== */
+
+#compose-toolbox,
+#compose-toolbox > toolbar,
+#composeToolbar2,
+#MsgHeadersToolbar,
+#FormatToolbox,
+#FormatToolbar,
+#messageArea,
+#composeContentBox {
+  background: var(--ed-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#compose-toolbox::after {
+  display: none !important;
+}
+
+#composeToolbar2 {
+  min-block-size: 46px !important;
+  padding: 0 26px !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+  align-items: center !important;
+  column-gap: 18px !important;
+}
+
+#composeToolbar2 toolbarseparator,
+#composeToolbar2 toolbarspacer {
+  display: none !important;
+}
+
+#composeToolbar2 toolbarbutton,
+#composeToolbar2 toolbarbutton > .toolbarbutton-menubutton-button,
+#composeToolbar2 toolbarbutton > .toolbarbutton-menubutton-dropmarker {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  color: var(--ed-text) !important;
+}
+
+#composeToolbar2 toolbarbutton .toolbarbutton-icon {
+  display: none !important;
+}
+
+#composeToolbar2 toolbarbutton .toolbarbutton-text {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#composeToolbar2 toolbarbutton > .toolbarbutton-menubutton-dropmarker {
+  opacity: 0.5 !important;
+  padding-inline-start: 2px !important;
+}
+
+#composeToolbar2 toolbarbutton:not([disabled]):hover .toolbarbutton-text {
+  color: var(--ed-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#composeToolbar2 toolbarbutton[disabled] {
+  opacity: 0.35 !important;
+}
+
+#button-send .toolbarbutton-text {
+  color: var(--ed-ink) !important;
+  font-weight: 700 !important;
+}
+
+#button-send:not([disabled]):hover .toolbarbutton-text {
+  color: var(--ed-accent) !important;
+  text-decoration: none !important;
+}
+
+#MsgHeadersToolbar {
+  padding: 16px 26px 10px !important;
+  row-gap: 4px !important;
+}
+
+.recipients-container {
+  padding-block: 0 !important;
+  row-gap: 2px !important;
+}
+
+#identityLabel-box label,
+#subjectLabel-box label,
+.address-label-container label {
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--ed-muted) !important;
+  margin-inline: 0 14px !important;
+}
+
+#msgIdentity {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  margin-inline: 0 10px !important;
+  padding-inline: 0 !important;
+  font-size: 13px !important;
+  color: var(--ed-text) !important;
+}
+
+.address-container {
+  margin-inline: 0 !important;
+  border: none !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: 13px !important;
+}
+
+.address-container:focus-within,
+.address-container[focused="true"] {
+  border-block-end-color: var(--ed-ink) !important;
+}
+
+.address-pill {
+  border-radius: 0 !important;
+  background-color: var(--ed-selected) !important;
+  border-color: transparent !important;
+  color: var(--ed-ink) !important;
+}
+
+.address-pill[selected] {
+  background-color: var(--ed-ink) !important;
+  color: var(--ed-on-ink) !important;
+}
+
+button.recipient-button {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#extraAddressRowsMenuButton {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ed-muted) !important;
+  font-size: 12.5px !important;
+}
+
+button.recipient-button:hover,
+#extraAddressRowsMenuButton:hover {
+  color: var(--ed-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+#msgSubject {
+  margin-inline: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 8px 0 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.15 !important;
+  color: var(--ed-ink) !important;
+}
+
+#msgSubject:focus {
+  outline: none !important;
+}
+
+#msgSubject::placeholder {
+  color: var(--ed-faint) !important;
+}
+
+#FormatToolbar {
+  min-block-size: 38px !important;
+  padding-inline: 22px !important;
+  border-block: 1px solid var(--ed-line) !important;
+}
+
+#FormatToolbar toolbarbutton,
+#FormatToolbar menulist,
+#ParagraphSelect,
+#FontFaceSelect {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ed-muted) !important;
+  font-size: 12.5px !important;
+}
+
+#FormatToolbar toolbarbutton:hover,
+#FormatToolbar menulist:hover {
+  color: var(--ed-ink) !important;
+  background: transparent !important;
+}
+
+#FormatToolbar toolbarbutton[checked="true"],
+#FormatToolbar toolbarbutton[state="true"] {
+  color: var(--ed-ink) !important;
+  background: var(--ed-selected) !important;
+}
+
+#composeToolbar2 toolbarbutton,
+#composeToolbar2 toolbaritem {
+  min-inline-size: 0 !important;
+  min-width: 0 !important;
+}
+
+#composeToolbar2 toolbarbutton .toolbarbutton-text {
+  min-inline-size: 0 !important;
+  text-align: start !important;
+}
+
+#identityLabel-box,
+#subjectLabel-box,
+.address-label-container {
+  justify-content: flex-start !important;
+  justify-items: start !important;
+  text-align: start !important;
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
+#FormatToolbar {
+  border-block-end: none !important;
+}
+
+#composeToolbar2 > :is(#button-encryption, #button-encryption-options, #button-signing, #button-contacts) {
+  display: none !important;
+}
+
+#MsgHeadersToolbar {
+  padding-block-start: 18px !important;
+}
+
+#MsgHeadersToolbar .address-row > .aw-firstColBox {
+  overflow: hidden !important;
+  inline-size: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#identityLabel-box,
+.address-label-container {
+  align-self: center !important;
+}
+
+.address-container {
+  padding-block: 4px 6px !important;
+}
+
+#composeToolbar2 toolbarbutton > .toolbarbutton-menubutton-dropmarker {
+  display: none !important;
+}
+
+#composeToolbar2 > * {
+  order: 9 !important;
+}
+
+#composeToolbar2 > #button-send {
+  order: 0 !important;
+}
+
+#composeToolbar2 > #button-attach {
+  order: 1 !important;
+}
+
+#composeToolbar2 > #button-save {
+  order: 2 !important;
+}
+
+#composeToolbar2 > #spellingButton {
+  order: 3 !important;
+}
+
+#composeToolbar2 > toolbarspring {
+  order: 8 !important;
+}
+
+#MsgHeadersToolbar {
+  grid-template-columns: 0 72px minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+}
+
+#identityLabel-box,
+#subjectLabel-box,
+.address-label-container {
+  max-inline-size: 72px !important;
+  padding: 0 !important;
+}
+
+#msgIdentity::part(dropmarker) {
+  opacity: 0.35 !important;
+}
+
+#FontFaceSelect,
+#ColorButtons,
+#AbsoluteFontSizeButton,
+#DecreaseFontSizeButton,
+#IncreaseFontSizeButton,
+#removeStylingButton,
+#outdentButton,
+#indentButton,
+#AlignPopupButton,
+#smileButtonMenu,
+#FormatToolbar toolbarseparator {
+  display: none !important;
+}
+
+#FormatToolbar toolbarbutton,
+#FormatToolbar menulist {
+  opacity: 0.55 !important;
+  margin-inline-end: 6px !important;
+}
+
+#FormatToolbar toolbarbutton:hover,
+#FormatToolbar menulist:hover,
+#FormatToolbar toolbarbutton:is([checked="true"], [state="true"]) {
+  opacity: 1 !important;
+}
+
+#identityLabel-box,
+#subjectLabel-box,
+.address-label-container {
+  justify-self: start !important;
+}
+
+#identityLabel-box label,
+#subjectLabel-box label,
+.address-label-container label {
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+#msgIdentity.has-custom-color::part(label-box)::before {
+  display: none !important;
+}
+
+#msgIdentity::part(description) {
+  inline-size: 0 !important;
+}
+
+#msgIdentity .menu-description {
+  display: none !important;
+  font-size: 0 !important;
+  inline-size: 0 !important;
+  margin: 0 !important;
+}
+
+#extraAddressRowsArea {
+  margin-inline-start: auto !important;
+  gap: 14px !important;
+}
+
+#extraAddressRowsArea.addressingWidget-separator::before,
+#extraAddressRowsMenuButton {
+  display: none !important;
+}
+
+button.recipient-button {
+  padding: 0 !important;
+  font-size: 12.5px !important;
+  color: var(--ed-muted) !important;
+}
+
+#subjectLabel-box {
+  display: flex !important;
+  align-self: center !important;
+}
+
+#msgSubjectContainer,
+#subject-box > :not(#subjectLabel-box) {
+  grid-column: auto !important;
+}
+
+#subject-box {
+  margin-block-start: 6px !important;
+}
+
+#msgSubject {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding-block: 6px 8px !important;
+  border-block-end: 1px solid var(--ed-line) !important;
+}
+
+#msgSubject:focus {
+  border-block-end-color: var(--ed-ink) !important;
+}
+
+#FormatToolbox,
+#FormatToolbar {
+  display: none !important;
+}
+
+#headersSplitter {
+  border-color: transparent !important;
+}
+
+#msgIdentity::part(description),
+#identity-container [is="menulist-editable"]::part(description),
+menulist[type="description"]::part(description) {
+  display: none !important;
+  visibility: collapse !important;
+  max-inline-size: 0 !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+}
+
+#msgIdentity::part(label-box)::before,
+#identity-container [is="menulist-editable"]::part(label-box)::before {
+  display: none !important;
+  content: none !important;
+}
+
+#composeToolbar2 > #button-send {
+  background: var(--ed-ink) !important;
+  min-block-size: 30px !important;
+  padding: 0 18px !important;
+  margin-inline-end: 6px !important;
+  opacity: 1 !important;
+}
+
+#composeToolbar2 > #button-send .toolbarbutton-text {
+  color: var(--ed-on-ink) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+#composeToolbar2 > #button-send:not([disabled]):hover {
+  background: var(--ed-ink-hover) !important;
+}
+
+#composeToolbar2 > #button-send:not([disabled]):hover .toolbarbutton-text {
+  color: var(--ed-on-ink) !important;
+  text-decoration: none !important;
+}
+
+#composeToolbar2 > #button-send[disabled] {
+  background: var(--ed-disabled) !important;
+}
+
+#messageArea,
+#messageEditor,
+#composeContentBox {
+  background-color: var(--ed-bg) !important;
+}
+
+
+/* =====================================================================
+   Menus and popups — square corners.
+   ===================================================================== */
+
+menupopup,
+panel {
+  --panel-border-radius: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+}
+
+
+/* =====================================================================
+   Dark mode — follows Windows / macOS / GTK appearance.
+   Same structure, inverted values: warm near-black, off-white ink.
+   ===================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ed-bg: #141413 !important;
+    --ed-ink: #f2f0eb !important;
+    --ed-text: #d4d1ca !important;
+    --ed-body: #e2dfd8 !important;
+    --ed-muted: #8f8b83 !important;
+    --ed-faint: #6b6862 !important;
+    --ed-line: #2b2a27 !important;
+    --ed-row-line: #201f1d !important;
+    --ed-selected: #2a2926 !important;
+    --ed-hover: #1b1a18 !important;
+    --ed-pinned: #1e1d1b !important;
+    --ed-pinned-hover: #242320 !important;
+    --ed-space-hover: #1f1e1c !important;
+    --ed-accent: #ff6a2b !important;
+    --ed-ink-hover: #ffffff !important;
+    --ed-on-ink: #141413 !important;
+    --ed-disabled: #3a3936 !important;
+  }
+
+  .spaces-toolbar-button:is(:hover, .current) > img,
+  #threadTree .button-star:hover,
+  #threadTree tr[data-properties~="flagged"] .button-star,
+  button.email-action-flagged:is(:hover, .flagged) img {
+    filter: invert(1) !important;
+  }
+
+}
