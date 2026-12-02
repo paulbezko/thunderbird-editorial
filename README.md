@@ -2,8 +2,12 @@
 
 A type-led look for Thunderbird: black on white (or off-white on black), hairlines instead of boxes, and one orange signal for what's new. Light and dark switch automatically with your system.
 
-![Editorial, light](screenshots/light.png)
-![Editorial, dark](screenshots/dark.png)
+![Editorial, light](screenshots/Main%20Light.png)
+![Editorial, dark](screenshots/Main%20Dark.png)
+
+| Writing, light | Writing, dark |
+|---|---|
+| ![Compose window, light](screenshots/New%20Email%20Light.png) | ![Compose window, dark](screenshots/New%20Email%20Dark.png) |
 
 > **Personal setup, shared as-is.** This is the theme I use every day. It's tested on Windows 11 with a current Thunderbird release. It isn't actively supported, so fork it freely and adjust it to your setup.
 
